@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prantika’s Comfort Page</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/8fd2d66b7b.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="welcome-screen" class="centered-screen">
+    <button id="welcome-btn" class="big-btn">Welcome Prantika</button>
+  </div>
+
+  <div id="song-prompt" class="centered-screen" style="display:none;">
+    <div class="song-question">Would you like to listen to a song?</div>
+    <button id="song-yes" class="big-btn">Yes</button>
+  </div>
+
+  <div id="main-interface" style="display:none;">
+    <!-- Put your final comfort page starting here -->
+    <div class="heart-greeting section-fadein">
+      <span>Dear Prantika 🌸,</span>
+      <p>
+        This page is a gentle hug, a whisper to your soul, and a celebration of the light you bring—especially in moments that feel tough. Here, every image, every color, every word speaks just for you.
+      </p>
+    </div>
+
+    <div class="title section-fadein">
+      <div class="happy"><span>Hey Prantika 💐</span></div>
+      <div class="birthday"><span>You Deserve Comfort & Care 💖</span></div>
+    </div>
+
+    <div class="sticky-note section-fadein">
+      <span>🌷</span>
+      <p>
+        You’re never alone in anything you’re facing.<br>
+        Your presence makes tough days easier.<br>
+        You bring peace and positivity wherever you go.<br>
+        Your well-being matters—always, in every way.
+      </p>
+    </div>
+
+    <div class="pamper-message section-fadein">
+      <p>
+        Even on challenging days, remember it's okay to take things slow. Rest, treat yourself gently, grab your favorite drink or snack, and let kindness guide your way. Every part of how you feel is valid, and you deserve relaxation and peace. If you need support or just want to share a smile, you can always count on some friendly encouragement.
+      </p>
+    </div>
+
+    <div class="photo-gallery section-fadein">
+      <div class="photo-frame">
+        <img src="IMG-20250809-WA0012.jpg" alt="Prantika under evening sky">
+        <div class="caption">Gorgeous Prantika, singing with a smile 🌸</div>
+      </div>
+      <div class="photo-frame">
+        <img src="IMG-20250809-WA0011.jpg" alt="Prantika with rainbow background">
+        <div class="caption">Her magical day with a rainbow ✨🌈</div>
+      </div>
+    </div>
+
+    <div class="video-gallery section-fadein">
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1OTThrjT2fgoKbzQ-4l8TixAlsSsLdt1N/preview" width="400" height="240" allow="autoplay"></iframe>
+        <div class="caption">Prantika’s soulful performance 🎙️✨</div>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1OZjxJxHprKz2CbolQ7nZwbRWqKBqSxxJ/preview" width="400" height="240" allow="autoplay"></iframe>
+        <div class="caption">Melody from the heart 💖🎶</div>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://drive.google.com/file/d/1OQl5yiof4AKPq-rU4dRj2XyW3WHr7bSr/preview" width="400" height="240" allow="autoplay"></iframe>
+        <div class="caption">Your magical singing moment 🌸🎵</div>
+      </div>
+    </div>
+
+    <div class="open-letter-btn section-fadein" style="text-align:center; margin:30px 0;">
+      <button id="btn__letter" class="reactive-btn">
+        💌 Open Uplifting Note
+      </button>
+    </div>
+    <div class="box__letter">
+      <div class="letter__border">
+        <div class="close"><i class="fa-solid fa-xmark"></i></div>
+        <div class="letter">
+          <div class="title__letter">
+            A Little Note Just for You <i class="fa-solid fa-heart"></i>
+          </div>
+          <div class="content__letter">
+            <div class="left">
+              <img id="heart__letter" src="heart.png" alt="Heart">
+              <div class="heart heart_1">❤️</div>
+              <div class="heart heart_2">💗</div>
+              <div class="heart heart_3">💞</div>
+              <div class="heart heart_4">💕</div>
+            </div>
+            <div class="right">
+              <div class="text__letter">
+                Dear Prantika,<br><br>
+                I know some days aren’t easy, and it’s perfectly normal to take extra care of yourself.<br>
+                You are resilient and inspiring in the way you face life’s ups and downs. When things get tough, remember to pause, recharge, and do what feels comforting—maybe listen to music, snuggle with a cozy blanket, or just enjoy a bit of quiet time.<br>
+                No matter what, you can always count on a friendly cheer and all the good vibes in the world!<br><br>
+                Wishing you comfort, brighter days ahead, and lots of smiles.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-message section-fadein">
+      <p>
+        On tough days and the bright ones, you always deserve kindness, good vibes, and encouragement.<br>
+        You are strong, amazing, and truly appreciated for who you are.<br>
+        <span class="hug-emoji">🤗🌟</span>
+      </p>
+    </div>
+
+    <footer id="copy">
+      <p>Created to brighten your day, Prantika!</p>
+    </footer>
+    <audio id="bg-song" src="YOUR_SONG_FILE.mp3" preload="auto"></audio>
+    <!-- Replace YOUR_SONG_FILE.mp3 with the actual file name you want to play -->
+  </div>
+
+  <div id="heart-rain"></div>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Step 1: Welcome flow
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const songPrompt = document.getElementById('song-prompt');
+    const mainInterface = document.getElementById('main-interface');
+    const heartRain = document.getElementById('heart-rain');
+
+    document.getElementById('welcome-btn').onclick = function() {
+      welcomeScreen.style.display = "none";
+      songPrompt.style.display = "flex";
+    };
+
+    document.getElementById('song-yes').onclick = function() {
+      songPrompt.style.display = "none";
+      mainInterface.style.display = "block";
+      // Play song after user gesture (bypasses mobile autoplay block)
+      const song = document.getElementById('bg-song');
+      if(song) { song.play().catch(()=>{});}
+    };
+
+    // Pop-up Letter logic -- as before
+    const letterBox = document.querySelector(".box__letter");
+    const openBtn = document.querySelector("#btn__letter");
+    const closeBtn = document.querySelector(".close");
+    if (openBtn && letterBox && closeBtn) {
+      openBtn.addEventListener("click", () => {
+        letterBox.style.display = "block";
+        document.querySelector(".letter__border").style.display = "block";
+      });
+      closeBtn.addEventListener("click", () => {
+        letterBox.style.display = "none";
+        document.querySelector(".letter__border").style.display = "none";
+      });
+    }
+
+    // Heart Rain
+    for(let i=0; i<36; i++){
+      const h = document.createElement("span");
+      h.innerText = ["💕","💖","💗","❤️"][Math.floor(Math.random()*4)];
+      h.style.position = 'absolute';
+      h.style.left = (Math.random()*100) + 'vw';
+      h.style.top = (Math.random()*96) + 'vh';
+      h.style.fontSize = (1 + Math.random()*2) + 'rem';
+      h.style.opacity = 0.36 + Math.random()*0.44;
+      h.style.pointerEvents = "none";
+      heartRain.appendChild(h);
+    }
+    heartRain.style.position="fixed";
+    heartRain.style.top=0;
+    heartRain.style.left=0;
+    heartRain.style.zIndex=0;
+    heartRain.style.width="100vw";
+    heartRain.style.height="100vh";
+  });
+  </script>
+</body>
+</html>
